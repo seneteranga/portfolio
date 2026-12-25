@@ -1,5 +1,6 @@
-import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { PORTFOLIO_DATA } from './portfolio.data';
+import { Meta, Title } from '@angular/platform-browser';
 
 @Component({
   selector: 'app-root',
@@ -11,6 +12,10 @@ export class AppComponent {
   readonly language = signal<'fr' | 'en'>(this.readSavedLanguage());
   readonly menuOpen = signal(false);
   readonly content = computed(() => PORTFOLIO_DATA[this.language()]);
+
+  private readonly meta = inject(Meta);
+  private readonly pageTitle = inject(Title);
+
   readonly contact = {
     phoneDisplay: '+221 77 968 81 79',
     phoneLink: '+221779688179',
@@ -31,9 +36,36 @@ export class AppComponent {
     this.language.set(next);
     try { localStorage.setItem('st-lang', next); } catch { /* Storage may be unavailable. */ }
     document.documentElement.lang = next;
-    document.title = next === 'fr'
-      ? 'SeneTeranga — Développeur logiciel Full Stack'
-      : 'SeneTeranga — Full Stack Software Developer';
+
+    const isFrench = next === 'fr';
+
+    this.pageTitle.setTitle(
+      isFrench
+        ? 'SeneTeranga | Développement logiciel, Web & Mobile au Sénégal'
+        : 'SeneTeranga | Software Development, Web & Mobile in Senegal'
+    );
+
+    this.meta.updateTag({
+      name: 'description',
+      content: isFrench
+        ? 'SeneTeranga accompagne les entreprises et particuliers dans le développement de logiciels sur mesure, applications web et mobiles et conception graphique au Sénégal.'
+        : 'SeneTeranga helps businesses and individuals with custom software, web and mobile applications, digital solutions and graphic design in Senegal.'
+    });
+
+    this.meta.updateTag({
+      property: 'og:title',
+      content: this.pageTitle.getTitle()
+    });
+
+    this.meta.updateTag({
+      property: 'og:description',
+      content: isFrench
+        ? 'Développement logiciel, applications web et mobiles et conception graphique au Sénégal.'
+        : 'Software development, web and mobile applications and graphic design in Senegal.'
+    });
+
+    document.documentElement.lang = next;
+
   }
 
   toggleMenu(): void { this.menuOpen.update(value => !value); }
