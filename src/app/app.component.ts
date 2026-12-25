@@ -11,6 +11,20 @@ export class AppComponent {
   readonly language = signal<'fr' | 'en'>(this.readSavedLanguage());
   readonly menuOpen = signal(false);
   readonly content = computed(() => PORTFOLIO_DATA[this.language()]);
+  readonly contact = {
+    phoneDisplay: '+221 77 968 81 79',
+    phoneLink: '+221779688179',
+
+    email: 'seneteranga.tech@gmail.com',
+
+    whatsapp: '221779688179',
+
+    linkedin: 'https://www.linkedin.com/in/',
+    instagram: 'https://www.instagram.com/',
+
+    githubPrimary: 'https://github.com/seneteranga',
+    githubSecondary: 'https://github.com/sene-teranga'
+  };
 
   toggleLanguage(): void {
     const next = this.language() === 'fr' ? 'en' : 'fr';

@@ -1,9 +1,12 @@
 <header class="header">
-  <a class="brand" href="#home" (click)="closeMenu()"><span class="brand-mark"><span class="brand-fallback">STE</span></span><span>SENETERANGA<span class="brand-dot">.</span></span></a>
-  <button class="menu-toggle" type="button" aria-label="Menu" [attr.aria-expanded]="menuOpen()" aria-controls="nav" (click)="toggleMenu()">☰</button>
+  <a class="brand" href="#home" (click)="closeMenu()"><span class="brand-mark"><span
+        class="brand-fallback">STE</span></span><span>SENETERANGA<span class="brand-dot">.</span></span></a>
+  <button class="menu-toggle" type="button" aria-label="Menu" [attr.aria-expanded]="menuOpen()" aria-controls="nav"
+    (click)="toggleMenu()">☰</button>
   <nav id="nav" [class.open]="menuOpen()">
     @for (item of content().nav; track item; let i = $index) {
-      <a class="nav-link" [href]="['#home','#about','#projects','#skills','#journey','#contact'][i]" (click)="closeMenu()">{{ item }}</a>
+    <a class="nav-link" [href]="['#home','#about','#projects','#skills','#journey','#contact'][i]"
+      (click)="closeMenu()">{{ item }}</a>
     }
   </nav>
   <button class="lang-toggle" type="button" (click)="toggleLanguage()">{{ content().language }}</button>
@@ -16,37 +19,191 @@
       <p class="eyebrow">{{ content().eyebrow }}</p>
       <h1>{{ content().hero_title }}</h1>
       <p class="hero-text">{{ content().hero_text }}</p>
-      <div class="hero-actions"><a class="button primary" href="#projects">{{ content().cta_projects }}</a><a class="button secondary" href="#contact">{{ content().cta_contact }}</a></div>
+      <div class="hero-actions"><a class="button primary" href="#projects">{{ content().cta_projects }}</a><a
+          class="button secondary" href="#contact">{{ content().cta_contact }}</a></div>
       <div class="hero-status"><span class="pulse"></span><span>{{ content().status }}</span></div>
     </div>
-    <div class="hero-visual" aria-label="Abstract software architecture illustration"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="core"><span>STE</span><small>BUILD / DESIGN / DELIVER</small></div><div class="float-card fc-one"><b>01</b><span>BACKEND</span></div><div class="float-card fc-two"><b>02</b><span>WEB &amp; MOBILE</span></div><div class="float-card fc-three"><b>03</b><span>SOFTWARE</span></div></div>
-    <div class="hero-bottom"><span>{{ content().ui.hb1 }}</span><span>{{ content().ui.hb2 }}</span><span>{{ content().ui.hb3 }}</span></div>
+    <div class="hero-visual" aria-label="Abstract software architecture illustration">
+      <div class="orbit orbit-one"></div>
+      <div class="orbit orbit-two"></div>
+      <div class="core"><span>STE</span><small>BUILD / DESIGN / DELIVER</small></div>
+      <div class="float-card fc-one"><b>01</b><span>BACKEND</span></div>
+      <div class="float-card fc-two"><b>02</b><span>WEB &amp; MOBILE</span></div>
+      <div class="float-card fc-three"><b>03</b><span>SOFTWARE</span></div>
+    </div>
+    <div class="hero-bottom"><span>{{ content().ui.hb1 }}</span><span>{{ content().ui.hb2 }}</span><span>{{
+        content().ui.hb3 }}</span></div>
   </section>
 
-  <section class="section about-section" id="about"><div class="section-label">01 / PROFILE</div><div class="section-content"><div><p class="eyebrow">{{ content().ui.kAbout }}</p><h2>{{ content().about_title }}</h2></div><div><p class="lead">{{ content().about }}</p><h3 class="subheading">{{ content().focus_title }}</h3><ul class="focus-list">@for (item of content().focus; track item) { <li>{{ item }}</li> }</ul></div></div></section>
+  <section class="section about-section" id="about">
+    <div class="section-label">01 / PROFILE</div>
+    <div class="section-content">
+      <div class="about-profile">
 
-  <section class="section projects-section" id="projects"><div class="section-label">02 / SELECTED WORK</div><div class="section-heading"><div><p class="eyebrow">{{ content().ui.kProjects }}</p><h2>{{ content().projects_title }}</h2></div><p>{{ content().projects_intro }}</p></div>
+        <div class="profile-image-placeholder">
+          <span>PHOTO DE PROFIL</span>
+          <small>images/profile.jpg</small>
+        </div>
+
+        <p class="eyebrow">{{ content().ui.kAbout }}</p>
+        <h2>{{ content().about_title }}</h2>
+
+      </div>
+      <div>
+        <p class="lead">{{ content().about }}</p>
+        <h3 class="subheading">{{ content().focus_title }}</h3>
+        <ul class="focus-list">@for (item of content().focus; track item) { <li>{{ item }}</li> }</ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section projects-section" id="projects">
+    <div class="section-label">02 / SELECTED WORK</div>
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">{{ content().ui.kProjects }}</p>
+        <h2>{{ content().projects_title }}</h2>
+      </div>
+      <p>{{ content().projects_intro }}</p>
+    </div>
     <div class="projects-grid">
       @for (project of content().projects; track project[0]) {
-        <article class="project-card">
-          <div class="project-top"><span class="project-no">{{ project[0] }}</span><span class="project-state">{{ project[3] }}</span></div>
-          <div [class]="'project-art art-' + project[0]"><span class="art-mark">{{ initials(project[1]) }}</span><span class="art-label">SENETERANGA / PROJECT FILE</span></div>
-          <div class="project-body"><p class="project-kicker">{{ project[1] }}</p><h3>{{ project[2] }}</h3><p>{{ project[4] }}</p>
-            <ul class="points">@for (point of project[7]; track point) { <li>{{ point }}</li> }</ul>
-            <div class="tags">@for (tag of project[5].split(' · '); track tag) { <span>{{ tag }}</span> }</div>
-            @if (project[6]) { <p class="project-note">{{ project[6] }}</p> }
-          </div>
-        </article>
+      <article class="project-card">
+        <div class="project-top"><span class="project-no">{{ project[0] }}</span><span class="project-state">{{
+            project[3] }}</span></div>
+
+        <div class="project-image-placeholder" role="img" [attr.aria-label]="'Visuel du projet ' + project[1]">
+
+          <span class="image-symbol">▧</span>
+
+          <strong>{{ project[1] }}</strong>
+          <small>
+            images/projects/project-{{ project[0] }}.jpg
+          </small>
+        </div>
+
+        <div class="project-body">
+          <p class="project-kicker">{{ project[1] }}</p>
+          <h3>{{ project[2] }}</h3>
+          <p>{{ project[4] }}</p>
+          <ul class="points">@for (point of project[7]; track point) { <li>{{ point }}</li> }</ul>
+          <div class="tags">@for (tag of project[5].split(' · '); track tag) { <span>{{ tag }}</span> }</div>
+          @if (project[6]) { <p class="project-note">{{ project[6] }}</p> }
+        </div>
+      </article>
       }
     </div>
   </section>
 
-  <section class="section skills-section" id="skills"><div class="section-label">03 / TOOLKIT</div><div class="section-heading"><div><p class="eyebrow">{{ content().ui.kSkills }}</p><h2>{{ content().skills_title }}</h2></div><p>{{ content().skills_intro }}</p></div><div class="skills-grid">@for (skill of content().skills; track skill[0]) { <div class="skill-row"><h3>{{ skill[0] }}</h3><p>{{ skill[1] }}</p></div> }</div></section>
+  <section class="section skills-section" id="skills">
+    <div class="section-label">03 / TOOLKIT</div>
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">{{ content().ui.kSkills }}</p>
+        <h2>{{ content().skills_title }}</h2>
+      </div>
+      <p>{{ content().skills_intro }}</p>
+    </div>
+    <div class="skills-grid">@for (skill of content().skills; track skill[0]) { <div class="skill-row">
+        <h3>{{ skill[0] }}</h3>
+        <p>{{ skill[1] }}</p>
+      </div> }</div>
+  </section>
 
-  <section class="section method-section"><div class="section-label">04 / PROCESS</div><div class="section-heading"><div><p class="eyebrow">{{ content().ui.kMethod }}</p><h2>{{ content().method_title }}</h2></div><p>{{ content().method_intro }}</p></div><div class="method-grid">@for (step of content().method; track step[0]) { <div class="method-item"><span>{{ step[0] }}</span><h3>{{ step[1] }}</h3><p>{{ step[2] }}</p></div> }</div></section>
+  <section class="section method-section">
+    <div class="section-label">04 / PROCESS</div>
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">{{ content().ui.kMethod }}</p>
+        <h2>{{ content().method_title }}</h2>
+      </div>
+      <p>{{ content().method_intro }}</p>
+    </div>
+    <div class="method-grid">@for (step of content().method; track step[0]) { <div class="method-item"><span>{{ step[0]
+          }}</span>
+        <h3>{{ step[1] }}</h3>
+        <p>{{ step[2] }}</p>
+      </div> }</div>
+  </section>
 
-  <section class="section journey-section" id="journey"><div class="section-label">05 / BACKGROUND</div><div class="section-content"><div><p class="eyebrow">{{ content().ui.kJourney }}</p><h2>{{ content().journey_title }}</h2></div><div class="journey-list">@for (item of content().journey; track item[0]) { <div class="journey-item"><span class="journey-dot"></span><div><h3>{{ item[0] }}</h3><p>{{ item[1] }}</p></div></div> }</div></div></section>
+  <section class="section journey-section" id="journey">
+    <div class="section-label">05 / BACKGROUND</div>
+    <div class="section-content">
+      <div>
+        <p class="eyebrow">{{ content().ui.kJourney }}</p>
+        <h2>{{ content().journey_title }}</h2>
+      </div>
+      <div class="journey-list">@for (item of content().journey; track item[0]) { <div class="journey-item"><span
+            class="journey-dot"></span>
+          <div>
+            <h3>{{ item[0] }}</h3>
+            <p>{{ item[1] }}</p>
+          </div>
+        </div> }</div>
+    </div>
+  </section>
 
-  <section class="section contact-section" id="contact"><div class="contact-glow"></div><div class="section-label">06 / CONTACT</div><p class="eyebrow">{{ content().ui.kContact }}</p><h2>{{ content().contact_title }}</h2><p class="contact-text">{{ content().contact_text }}</p><div class="contact-links"><a href="https://github.com/seneteranga" target="_blank" rel="noopener noreferrer">GitHub · seneteranga ↗</a><a href="https://github.com/sene-teranga" target="_blank" rel="noopener noreferrer">GitHub · sene-teranga ↗</a></div></section>
+  <section class="section contact-section" id="contact">
+    <div class="contact-glow"></div>
+
+    <div class="section-label">06 / CONTACT</div>
+
+    <p class="eyebrow">{{ content().ui.kContact }}</p>
+
+    <h2>{{ content().contact_title }}</h2>
+
+    <p class="contact-text">
+      {{ content().contact_text }}
+    </p>
+
+    <div class="contact-grid">
+
+      <!-- Téléphone -->
+      <a class="contact-card" [href]="'tel:' + contact.phoneLink">
+        <span class="contact-icon">☎</span>
+        <span class="contact-label">Téléphone</span>
+        <strong>{{ contact.phoneDisplay }}</strong>
+      </a>
+
+      <!-- Email -->
+      <a class="contact-card" [href]="'mailto:' + contact.email">
+        <span class="contact-icon">✉</span>
+        <span class="contact-label">Email</span>
+        <strong>{{ contact.email }}</strong>
+      </a>
+
+      <!-- WhatsApp -->
+      <a class="contact-card" [href]="'https://wa.me/' + contact.whatsapp" target="_blank" rel="noopener noreferrer">
+        <span class="contact-icon">◉</span>
+        <span class="contact-label">WhatsApp</span>
+        <strong>Me contacter</strong>
+      </a>
+
+      <!-- LinkedIn -->
+      <a class="contact-card" [href]="contact.linkedin" target="_blank" rel="noopener noreferrer">
+        <span class="contact-icon">in</span>
+        <span class="contact-label">LinkedIn</span>
+        <strong>Mon profil professionnel</strong>
+      </a>
+
+      <!-- Instagram -->
+      <a class="contact-card" [href]="contact.instagram" target="_blank" rel="noopener noreferrer">
+        <span class="contact-icon">◎</span>
+        <span class="contact-label">Instagram</span>
+        <strong>Mes réalisations</strong>
+      </a>
+
+      <!-- GitHub -->
+      <a class="contact-card" [href]="contact.githubPrimary" target="_blank" rel="noopener noreferrer">
+        <span class="contact-icon">⌘</span>
+        <span class="contact-label">GitHub</span>
+        <strong>SeneTeranga</strong>
+      </a>
+
+    </div>
+  </section>
 </main>
-<footer class="footer"><a class="brand" href="#home"><span class="brand-mark"><span class="brand-fallback">STE</span></span><span>SENETERANGA<span class="brand-dot">.</span></span></a><p>{{ content().footer }}</p><a href="#home">{{ content().ui.top }}</a></footer>
+<footer class="footer"><a class="brand" href="#home"><span class="brand-mark"><span
+        class="brand-fallback">STE</span></span><span>SENETERANGA<span class="brand-dot">.</span></span></a>
+  <p>{{ content().footer }}</p><a href="#home">{{ content().ui.top }}</a>
+</footer>

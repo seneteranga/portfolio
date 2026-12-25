@@ -65,8 +65,19 @@
             }
           },
           "defaultConfiguration": "development"
-        }
+        },
+        "deploy": {
+  "builder": "angular-cli-ghpages:deploy",
+  "options": {
+    "baseHref": "/portfolio/",
+    "repo": "https://github.com/seneteranga/portfolio.git"
+  }
+}   
       }
     }
+  },
+  "cli": {
+    "analytics": false
   }
+  
 }
